@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABREEF TILES — Premium Tiles for Modern Spaces</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+--gold:#c9a84c;
+--gold-light:#e8d5a3;
+--gold-dark:#a07830;
+--dark:#0d0d0d;
+--dark2:#141414;
+--dark3:#1a1a1a;
+--dark4:#222222;
+--white:#ffffff;
+--off-white:#f8f5f0;
+--cream:#f2ede4;
+--text:#1a1a1a;
+--muted:#888;
+--border:rgba(201,168,76,0.2);
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+font-family:'Jost',sans-serif;
+background:var(--white);
+color:var(--text);
+overflow-x:hidden;
+cursor:none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor{
+width:10px;height:10px;
+background:var(--gold);
+border-radius:50%;
+position:fixed;
+pointer-events:none;
+z-index:99999;
+transition:transform 0.1s ease;
+}
+.cursor-follower{
+width:36px;height:36px;
+border:1.5px solid var(--gold);
+border-radius:50%;
+position:fixed;
+pointer-events:none;
+z-index:99998;
+transition:all 0.12s ease;
+opacity:0.5;
+}
+
+/* ── LOADER ── */
+.loader{
+position:fixed;inset:0;
+background:var(--dark);
+z-index:10000;
+display:flex;align-items:center;justify-content:center;
+flex-direction:column;gap:20px;
+}
+.loader-logo{
+font-family:'Cormorant Garamond',serif;
+font-size:52px;font-weight:300;
+color:var(--white);
+letter-spacing:0.3em;
+opacity:0;
+animation:loaderFade 0.8s 0.3s forwards;
+}
+.loader-logo span{color:var(--gold);}
+.loader-line{
+width:0;height:1px;
+background:var(--gold);
+animation:loaderLine 1.2s 0.6s forwards ease-out;
+}
+.loader-text{
+font-size:11px;letter-spacing:0.4em;
+color:rgba(255,255,255,0.4);
+opacity:0;
+animation:loaderFade 0.6s 1s forwards;
+}
+@keyframes loaderFade{to{opacity:1;}}
+@keyframes loaderLine{to{width:180px;}}
+@keyframes loaderOut{to{opacity:0;visibility:hidden;}}
+
+/* ── TOPBAR ── */
+.topbar{
+background:var(--dark);
+padding:9px 60px;
+display:flex;align-items:center;justify-content:space-between;
+border-bottom:1px solid rgba(201,168,76,0.15);
+}
+.topbar-left{
+display:flex;gap:28px;
+font-size:12px;letter-spacing:0.06em;
+color:rgba(255,255,255,0.5);
+}
+.topbar-left a{color:rgba(255,255,255,0.5);text-decoration:none;display:flex;align-items:center;gap:6px;}
+.topbar-left a:hover{color:var(--gold);}
+.topbar-right{
+display:flex;gap:16px;
+}
+.topbar-social{
+width:28px;height:28px;
+border:1px solid rgba(255,255,255,0.15);
+border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+font-size:12px;color:rgba(255,255,255,0.5);
+cursor:pointer;
+transition:all 0.2s;
+text-decoration:none;
+}
+.topbar-social:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ── NAVBAR ── */
+.navbar{
+background:rgba(255,255,255,0.96);
+backdrop-filter:blur(20px);
+padding:0 60px;
+height:76px;
+display:flex;align-items:center;justify-content:space-between;
+position:sticky;top:0;z-index:900;
+border-bottom:1px solid rgba(0,0,0,0.06);
+transition:box-shadow 0.3s;
+}
+.navbar.scrolled{
+box-shadow:0 4px 30px rgba(0,0,0,0.1);
+}
+
+.nav-logo{
+font-family:'Cormorant Garamond',serif;
+font-size:26px;font-weight:500;
+color:var(--dark);
+letter-spacing:0.15em;
+text-decoration:none;
+cursor:pointer;
+}
+.nav-logo span{color:var(--gold);}
+
+.nav-links{display:flex;align-items:center;gap:36px;}
+.nav-link{
+font-size:12px;font-weight:500;
+letter-spacing:0.12em;text-transform:uppercase;
+color:var(--muted);
+text-decoration:none;
+cursor:pointer;
+position:relative;
+transition:color 0.2s;
+border:none;background:none;
+font-family:'Jost',sans-serif;
+}
+.nav-link::after{
+content:'';
+position:absolute;bottom:-4px;left:0;
+width:0;height:1px;
+background:var(--gold);
+transition:width 0.3s ease;
+}
+.nav-link:hover,
+.nav-link.active{color:var(--dark);}
+.nav-link:hover::after,
+.nav-link.active::after{width:100%;}
+
+.nav-cta{
+padding:11px 28px;
+background:var(--gold);
+color:var(--dark);
+border:none;
+font-family:'Jost',sans-serif;
+font-size:12px;font-weight:600;
+letter-spacing:0.12em;text-transform:uppercase;
+cursor:pointer;
+transition:all 0.2s;
+}
+.nav-cta:hover{background:var(--gold-dark);color:var(--white);}
+
+.hamburger{
+display:none;
+flex-direction:column;gap:5px;
+cursor:pointer;border:none;background:none;
+}
+.hamburger span{
+width:24px;height:1.5px;
+background:var(--dark);
+display:block;
+transition:all 0.3s;
+}
+
+/* ── HERO ── */
+.hero{
+height:100vh;min-height:600px;
+position:relative;
+overflow:hidden;
+display:flex;align-items:center;
+}
+
+.hero-bg{
+position:absolute;inset:0;
+background:url('https://images.unsplash.com/photo-1600607686527-6fb886090705?w=1800&q=80') center/cover no-repeat;
+transform:scale(1.05);
+animation:heroZoom 12s ease-out forwards;
+}
+@keyframes heroZoom{to{transform:scale(1);}}
+
+.hero-overlay{
+position:absolute;inset:0;
+background:linear-gradient(105deg,rgba(13,13,13,0.82) 0%,rgba(13,13,13,0.45) 60%,transparent 100%);
+}
+
+.hero-content{
+position:relative;z-index:2;
+padding:0 60px;
+max-width:680px;
+}
+
+.hero-eyebrow{
+font-size:11px;letter-spacing:0.4em;text-transform:uppercase;
+color:var(--gold);
+margin-bottom:22px;
+opacity:0;
+animation:slideUp 0.7s 1.5s forwards ease-out;
+display:flex;align-items:center;gap:12px;
+}
+.hero-eyebrow::before{
+content:'';
+width:40px;height:1px;
+background:var(--gold);
+}
+
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(52px,7vw,90px);
+font-weight:300;
+color:var(--white);
+line-height:1.08;
+margin-bottom:24px;
+opacity:0;
+animation:slideUp 0.8s 1.7s forwards ease-out;
+}
+.hero h1 em{font-style:italic;color:var(--gold-light);}
+
+.hero-sub{
+font-size:15px;font-weight:300;
+color:rgba(255,255,255,0.65);
+line-height:1.8;
+margin-bottom:40px;
+max-width:480px;
+opacity:0;
+animation:slideUp 0.7s 1.9s forwards ease-out;
+}
+
+.hero-btns{
+display:flex;gap:16px;flex-wrap:wrap;
+opacity:0;
+animation:slideUp 0.7s 2.1s forwards ease-out;
+}
+
+.btn-primary{
+padding:16px 40px;
+background:var(--gold);
+color:var(--dark);
+border:none;
+font-family:'Jost',sans-serif;
+font-size:12px;font-weight:600;
+letter-spacing:0.15em;text-transform:uppercase;
+cursor:pointer;
+transition:all 0.25s;
+position:relative;overflow:hidden;
+}
+.btn-primary::before{
+content:'';
+position:absolute;inset:0;
+background:rgba(255,255,255,0.15);
+transform:translateX(-100%);
+transition:transform 0.3s ease;
+}
+.btn-primary:hover::before{transform:translateX(0);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,0.4);}
+
+.btn-outline{
+padding:15px 40px;
+background:transparent;
+color:var(--white);
+border:1px solid rgba(255,255,255,0.4);
+font-family:'Jost',sans-serif;
+font-size:12px;font-weight:500;
+letter-spacing:0.15em;text-transform:uppercase;
+cursor:pointer;
+transition:all 0.25s;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+
+.hero-scroll{
+position:absolute;
+bottom:36px;left:60px;
+z-index:2;
+display:flex;align-items:center;gap:12px;
+color:rgba(255,255,255,0.4);
+font-size:11px;letter-spacing:0.3em;text-transform:uppercase;
+animation:fadeIn 1s 2.5s forwards;
+opacity:0;
+}
+.scroll-line{
+width:50px;height:1px;
+background:rgba(255,255,255,0.3);
+position:relative;overflow:hidden;
+}
+.scroll-line::after{
+content:'';
+position:absolute;top:0;left:-100%;
+width:100%;height:100%;
+background:var(--gold);
+animation:scrollLine 2s 3s infinite;
+}
+@keyframes scrollLine{to{left:100%;}}
+
+.hero-stats{
+position:absolute;
+bottom:36px;right:60px;
+z-index:2;
+display:flex;gap:40px;
+opacity:0;
+animation:fadeIn 0.8s 2.3s forwards;
+}
+.hero-stat{text-align:right;}
+.hero-stat-num{
+font-family:'Cormorant Garamond',serif;
+font-size:32px;font-weight:500;
+color:var(--white);
+line-height:1;
+}
+.hero-stat-label{
+font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+color:rgba(255,255,255,0.4);
+margin-top:4px;
+}
+
+@keyframes slideUp{
+from{opacity:0;transform:translateY(24px);}
+to{opacity:1;transform:translateY(0);}
+}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* ── MARQUEE ── */
+.marquee-wrap{
+background:var(--gold);
+padding:14px 0;
+overflow:hidden;
+}
+.marquee-track{
+display:flex;gap:0;
+animation:marquee 22s linear infinite;
+white-space:nowrap;
+}
+.marquee-item{
+font-size:11px;font-weight:600;
+letter-spacing:0.3em;text-transform:uppercase;
+color:var(--dark);
+padding:0 40px;
+display:flex;align-items:center;gap:16px;
+}
+.marquee-dot{
+width:4px;height:4px;
+background:var(--dark);
+border-radius:50%;opacity:0.4;
+}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── SECTION COMMONS ── */
+.section-wrap{padding:110px 60px;}
+.section-wrap.dark{background:var(--dark);color:var(--white);}
+.section-wrap.cream{background:var(--cream);}
+
+.section-tag{
+font-size:10px;letter-spacing:0.4em;text-transform:uppercase;
+color:var(--gold);
+margin-bottom:14px;
+display:flex;align-items:center;gap:12px;
+}
+.section-tag::before{
+content:'';width:30px;height:1px;background:var(--gold);
+}
+
+.section-title{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(36px,4.5vw,56px);
+font-weight:300;
+line-height:1.15;
+margin-bottom:16px;
+}
+.section-title em{font-style:italic;color:var(--gold);}
+
+.section-sub{
+font-size:14px;font-weight:300;
+color:var(--muted);
+line-height:1.8;
+max-width:520px;
+}
+
+/* ── CATEGORIES SECTION ── */
+.categories-grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:2px;
+margin-top:60px;
+}
+
+.cat-item{
+position:relative;
+height:420px;
+overflow:hidden;
+cursor:pointer;
+}
+.cat-item:first-child{grid-column:span 2;}
+.cat-item:last-child{grid-column:span 2;}
+
+.cat-img{
+width:100%;height:100%;
+object-fit:cover;
+transition:transform 0.6s ease;
+}
+.cat-item:hover .cat-img{transform:scale(1.06);}
+
+.cat-overlay{
+position:absolute;inset:0;
+background:linear-gradient(to top,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0) 60%);
+transition:background 0.3s;
+}
+.cat-item:hover .cat-overlay{
+background:linear-gradient(to top,rgba(13,13,13,0.85) 0%,rgba(13,13,13,0.2) 80%);
+}
+
+.cat-info{
+position:absolute;
+bottom:0;left:0;right:0;
+padding:28px;
+}
+.cat-num{
+font-size:10px;letter-spacing:0.3em;
+color:var(--gold);margin-bottom:8px;
+}
+.cat-name{
+font-family:'Cormorant Garamond',serif;
+font-size:22px;font-weight:400;
+color:var(--white);
+margin-bottom:6px;
+}
+.cat-count{
+font-size:11px;color:rgba(255,255,255,0.5);
+letter-spacing:0.1em;
+}
+.cat-arrow{
+position:absolute;
+top:50%;right:24px;
+transform:translateY(-50%) translateX(20px);
+width:44px;height:44px;
+border:1px solid var(--gold);
+border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+color:var(--gold);
+font-size:16px;
+opacity:0;
+transition:all 0.3s;
+}
+.cat-item:hover .cat-arrow{opacity:1;transform:translateY(-50%) translateX(0);}
+
+/* ── PRODUCTS ── */
+.filter-bar{
+display:flex;gap:8px;flex-wrap:wrap;
+margin-bottom:48px;
+}
+.filter-btn{
+padding:9px 22px;
+border:1px solid var(--border);
+background:transparent;
+color:var(--muted);
+font-family:'Jost',sans-serif;
+font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+cursor:pointer;
+transition:all 0.2s;
+}
+.filter-btn.active,
+.filter-btn:hover{
+background:var(--gold);
+border-color:var(--gold);
+color:var(--dark);
+}
+
+.products-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+gap:2px;
+}
+
+.product-card{
+position:relative;
+overflow:hidden;
+background:var(--cream);
+cursor:pointer;
+}
+
+.product-img-wrap{
+height:320px;
+overflow:hidden;
+position:relative;
+}
+
+.product-img-wrap img{
+width:100%;height:100%;
+object-fit:cover;
+transition:transform 0.5s ease;
+}
+.product-card:hover .product-img-wrap img{transform:scale(1.05);}
+
+.product-badge{
+position:absolute;
+top:16px;left:16px;
+padding:5px 12px;
+background:var(--gold);
+color:var(--dark);
+font-size:10px;font-weight:600;
+letter-spacing:0.15em;text-transform:uppercase;
+}
+
+.product-wishlist{
+position:absolute;
+top:16px;right:16px;
+width:36px;height:36px;
+background:rgba(255,255,255,0.9);
+border:none;
+border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+font-size:14px;
+cursor:pointer;
+opacity:0;
+transform:scale(0.8);
+transition:all 0.2s;
+}
+.product-card:hover .product-wishlist{opacity:1;transform:scale(1);}
+.product-wishlist.liked{background:var(--gold);color:var(--dark);}
+
+.product-info{
+padding:22px 24px;
+}
+.product-cat{
+font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+color:var(--gold);margin-bottom:6px;
+}
+.product-name{
+font-family:'Cormorant Garamond',serif;
+font-size:20px;font-weight:400;
+margin-bottom:6px;color:var(--dark);
+}
+.product-size{
+font-size:12px;color:var(--muted);
+margin-bottom:12px;
+}
+.product-bottom{
+display:flex;align-items:center;justify-content:space-between;
+}
+.product-price{
+font-family:'Cormorant Garamond',serif;
+font-size:22px;font-weight:500;
+color:var(--dark);
+}
+.product-price small{
+font-family:'Jost',sans-serif;
+font-size:11px;color:var(--muted);
+display:block;margin-top:2px;
+}
+.product-add{
+padding:9px 20px;
+background:var(--dark);color:var(--white);
+border:none;
+font-family:'Jost',sans-serif;
+font-size:11px;letter-spacing:0.1em;
+cursor:pointer;
+transition:all 0.2s;
+}
+.product-add:hover{background:var(--gold);color:var(--dark);}
+
+/* ── WHY US ── */
+.why-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:1px;
+background:rgba(255,255,255,0.06);
+margin-top:70px;
+}
+
+.why-item{
+padding:48px 36px;
+background:var(--dark3);
+position:relative;
+overflow:hidden;
+transition:background 0.3s;
+}
+.why-item:hover{background:var(--dark4);}
+.why-item::after{
+content:'';
+position:absolute;bottom:0;left:0;right:0;
+height:2px;
+background:linear-gradient(90deg,transparent,var(--gold),transparent);
+transform:scaleX(0);
+transition:transform 0.4s ease;
+}
+.why-item:hover::after{transform:scaleX(1);}
+
+.why-icon{
+font-size:32px;margin-bottom:24px;
+}
+.why-num{
+font-family:'Cormorant Garamond',serif;
+font-size:48px;font-weight:300;
+color:rgba(255,255,255,0.06);
+position:absolute;top:20px;right:24px;
+line-height:1;
+}
+.why-title{
+font-family:'Cormorant Garamond',serif;
+font-size:22px;font-weight:400;
+color:var(--white);
+margin-bottom:12px;
+}
+.why-text{
+font-size:13px;font-weight:300;
+color:rgba(255,255,255,0.5);
+line-height:1.8;
+}
+
+/* ── SHOWROOM / GALLERY ── */
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(12,1fr);
+grid-template-rows:auto;
+gap:3px;
+margin-top:60px;
+}
+.gallery-item{
+overflow:hidden;
+cursor:pointer;
+}
+.gallery-item img{
+width:100%;height:100%;
+object-fit:cover;
+transition:transform 0.5s ease;
+display:block;
+}
+.gallery-item:hover img{transform:scale(1.05);}
+
+.g1{grid-column:span 6;grid-row:span 2;height:520px;}
+.g2{grid-column:span 6;height:256px;}
+.g3{grid-column:span 3;height:256px;}
+.g4{grid-column:span 3;height:256px;}
+.g5{grid-column:span 4;height:260px;}
+.g6{grid-column:span 4;height:260px;}
+.g7{grid-column:span 4;height:260px;}
+
+/* ── TESTIMONIALS ── */
+.testimonials-track{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:28px;
+margin-top:60px;
+}
+
+.testimonial{
+padding:36px;
+border:1px solid var(--border);
+position:relative;
+transition:border-color 0.3s;
+}
+.testimonial:hover{border-color:var(--gold);}
+
+.t-quote{
+font-size:40px;
+color:var(--gold);
+font-family:'Cormorant Garamond',serif;
+line-height:0.5;
+margin-bottom:20px;
+opacity:0.4;
+}
+.t-text{
+font-size:14px;font-weight:300;
+line-height:1.9;
+color:var(--text);
+margin-bottom:28px;
+font-style:italic;
+}
+.t-stars{
+color:var(--gold);
+font-size:12px;
+margin-bottom:16px;
+letter-spacing:2px;
+}
+.t-author{
+display:flex;align-items:center;gap:14px;
+}
+.t-avatar{
+width:44px;height:44px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid var(--border);
+display:flex;align-items:center;justify-content:center;
+font-size:18px;
+background:var(--cream);
+flex-shrink:0;
+}
+.t-name{font-size:14px;font-weight:600;}
+.t-role{font-size:11px;color:var(--muted);letter-spacing:0.05em;margin-top:2px;}
+
+/* ── BRANDS / CERTIFICATIONS ── */
+.brands-wrap{
+display:flex;align-items:center;justify-content:space-between;
+flex-wrap:wrap;gap:24px;
+padding:50px 60px;
+border-top:1px solid rgba(0,0,0,0.06);
+border-bottom:1px solid rgba(0,0,0,0.06);
+}
+.brand-item{
+font-family:'Cormorant Garamond',serif;
+font-size:18px;font-weight:500;
+color:rgba(0,0,0,0.25);
+letter-spacing:0.1em;
+transition:color 0.2s;
+cursor:pointer;
+}
+.brand-item:hover{color:var(--gold);}
+
+/* ── CONTACT ── */
+.contact-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:0;
+}
+
+.contact-left{
+background:var(--dark);
+padding:80px 60px;
+}
+.contact-right{
+background:var(--cream);
+padding:80px 60px;
+}
+
+.contact-info-item{
+display:flex;align-items:flex-start;gap:20px;
+margin-bottom:40px;
+}
+.ci-icon{
+width:48px;height:48px;
+border:1px solid var(--gold);
+display:flex;align-items:center;justify-content:center;
+font-size:18px;
+flex-shrink:0;
+color:var(--gold);
+}
+.ci-label{
+font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+color:rgba(255,255,255,0.4);margin-bottom:4px;
+}
+.ci-value{
+color:var(--white);
+font-size:14px;line-height:1.6;
+}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{margin-bottom:20px;}
+.form-group label{
+display:block;
+font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+color:var(--muted);
+margin-bottom:8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+width:100%;
+padding:14px 16px;
+border:1px solid rgba(0,0,0,0.12);
+background:var(--white);
+font-family:'Jost',sans-serif;
+font-size:14px;
+color:var(--text);
+outline:none;
+transition:border-color 0.2s;
+resize:vertical;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+border-color:var(--gold);
+}
+
+.form-submit{
+width:100%;
+padding:16px;
+background:var(--dark);
+color:var(--white);
+border:none;
+font-family:'Jost',sans-serif;
+font-size:12px;font-weight:600;
+letter-spacing:0.2em;text-transform:uppercase;
+cursor:pointer;
+transition:all 0.2s;
+}
+.form-submit:hover{background:var(--gold);color:var(--dark);}
+
+/* ── MAP ── */
+.map-wrap{
+height:400px;
+background:var(--dark3);
+display:flex;align-items:center;justify-content:center;
+position:relative;
+overflow:hidden;
+}
+.map-placeholder{
+text-align:center;color:rgba(255,255,255,0.3);
+}
+.map-pin{
+font-size:48px;
+animation:mapBounce 2s ease-in-out infinite;
+display:block;margin-bottom:12px;
+}
+@keyframes mapBounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+.map-info{
+font-size:13px;letter-spacing:0.1em;
+color:rgba(255,255,255,0.4);
+}
+
+/* ── FOOTER ── */
+footer{
+background:var(--dark2);
+padding:70px 60px 30px;
+}
+
+.footer-top{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+gap:50px;
+margin-bottom:60px;
+padding-bottom:60px;
+border-bottom:1px solid rgba(255,255,255,0.06);
+}
+
+.footer-brand .logo{
+font-family:'Cormorant Garamond',serif;
+font-size:28px;font-weight:400;
+color:var(--white);
+letter-spacing:0.15em;
+margin-bottom:16px;
+display:block;
+}
+.footer-brand .logo span{color:var(--gold);}
+.footer-brand p{
+font-size:13px;font-weight:300;
+color:rgba(255,255,255,0.4);
+line-height:1.9;max-width:260px;
+}
+
+.footer-col h5{
+font-size:10px;letter-spacing:0.3em;text-transform:uppercase;
+color:var(--gold);
+margin-bottom:22px;
+}
+.footer-col a{
+display:block;
+font-size:13px;font-weight:300;
+color:rgba(255,255,255,0.45);
+text-decoration:none;
+margin-bottom:10px;
+cursor:pointer;
+transition:color 0.2s;
+}
+.footer-col a:hover{color:var(--white);}
+
+.footer-bottom{
+display:flex;align-items:center;justify-content:space-between;
+}
+.footer-copy{
+font-size:12px;color:rgba(255,255,255,0.25);
+}
+.footer-bottom-links{
+display:flex;gap:24px;
+}
+.footer-bottom-links a{
+font-size:12px;color:rgba(255,255,255,0.25);
+text-decoration:none;cursor:pointer;
+transition:color 0.2s;
+}
+.footer-bottom-links a:hover{color:rgba(255,255,255,0.6);}
+
+/* ── SCROLL TO TOP ── */
+.scroll-top{
+position:fixed;
+bottom:30px;right:30px;
+width:48px;height:48px;
+background:var(--gold);
+border:none;
+display:flex;align-items:center;justify-content:center;
+cursor:pointer;
+z-index:800;
+font-size:18px;
+opacity:0;
+transform:translateY(16px);
+transition:all 0.3s;
+}
+.scroll-top.show{opacity:1;transform:translateY(0);}
+.scroll-top:hover{background:var(--gold-dark);}
+
+/* ── CART SIDEBAR ── */
+.cart-overlay{
+position:fixed;inset:0;
+background:rgba(0,0,0,0.5);
+z-index:1000;
+opacity:0;visibility:hidden;
+transition:all 0.3s;
+}
+.cart-overlay.open{opacity:1;visibility:visible;}
+
+.cart-panel{
+position:fixed;
+top:0;right:0;
+width:420px;max-width:100vw;
+height:100vh;
+background:var(--white);
+z-index:1001;
+transform:translateX(100%);
+transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);
+display:flex;flex-direction:column;
+}
+.cart-panel.open{transform:translateX(0);}
+
+.cart-header{
+padding:28px;
+border-bottom:1px solid var(--border);
+display:flex;align-items:center;justify-content:space-between;
+}
+.cart-title{
+font-family:'Cormorant Garamond',serif;
+font-size:22px;font-weight:400;
+}
+.cart-close{
+width:36px;height:36px;
+border:1px solid var(--border);
+background:none;
+font-size:16px;cursor:pointer;
+display:flex;align-items:center;justify-content:center;
+transition:all 0.2s;
+}
+.cart-close:hover{background:var(--dark);color:var(--white);}
+
+.cart-items{
+flex:1;overflow-y:auto;
+padding:20px 28px;
+}
+.cart-item{
+display:flex;gap:16px;
+padding:16px 0;
+border-bottom:1px solid var(--border);
+}
+.cart-item-img{
+width:72px;height:72px;
+object-fit:cover;
+flex-shrink:0;
+background:var(--cream);
+display:flex;align-items:center;justify-content:center;
+font-size:28px;
+}
+.cart-item-info{flex:1;}
+.cart-item-name{
+font-size:14px;font-weight:500;
+margin-bottom:4px;
+}
+.cart-item-size{
+font-size:12px;color:var(--muted);
+margin-bottom:8px;
+}
+.cart-item-qty{
+display:flex;align-items:center;gap:10px;
+font-size:13px;
+}
+.qty-btn{
+width:26px;height:26px;
+border:1px solid var(--border);
+background:none;cursor:pointer;
+font-size:14px;
+transition:all 0.15s;
+}
+.qty-btn:hover{background:var(--gold);border-color:var(--gold);}
+.cart-item-price{
+font-family:'Cormorant Garamond',serif;
+font-size:18px;font-weight:500;
+color:var(--dark);
+white-space:nowrap;
+}
+.cart-remove{
+background:none;border:none;
+color:rgba(0,0,0,0.25);
+font-size:18px;cursor:pointer;
+padding:0;line-height:1;
+transition:color 0.2s;
+}
+.cart-remove:hover{color:var(--red,#c00);}
+
+.cart-empty{
+text-align:center;
+padding:60px 20px;
+color:var(--muted);
+}
+.cart-empty-icon{font-size:48px;margin-bottom:16px;display:block;}
+
+.cart-footer{
+padding:24px 28px;
+border-top:1px solid var(--border);
+}
+.cart-total-row{
+display:flex;justify-content:space-between;
+margin-bottom:20px;
+font-size:14px;
+}
+.cart-total-label{color:var(--muted);}
+.cart-total-price{
+font-family:'Cormorant Garamond',serif;
+font-size:24px;font-weight:500;
+}
+.cart-checkout{
+width:100%;
+padding:16px;
+background:var(--dark);color:var(--white);
+border:none;
+font-family:'Jost',sans-serif;
+font-size:12px;font-weight:600;
+letter-spacing:0.2em;text-transform:uppercase;
+cursor:pointer;
+transition:all 0.2s;
+}
+.cart-checkout:hover{background:var(--gold);color:var(--dark);}
+
+/* ── TOAST ── */
+.toast{
+position:fixed;
+bottom:80px;left:50%;
+transform:translateX(-50%) translateY(20px);
+background:var(--dark);
+color:var(--white);
+padding:14px 28px;
+font-size:13px;letter-spacing:0.05em;
+z-index:9000;
+opacity:0;
+transition:all 0.3s;
+pointer-events:none;
+border-left:3px solid var(--gold);
+white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── MOBILE MENU ── */
+.mobile-menu{
+position:fixed;inset:0;
+background:var(--dark);
+z-index:950;
+padding:80px 40px 40px;
+transform:translateY(-100%);
+transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.mobile-menu.open{transform:translateY(0);}
+.mobile-nav-link{
+display:block;
+font-family:'Cormorant Garamond',serif;
+font-size:38px;font-weight:300;
+color:rgba(255,255,255,0.6);
+text-decoration:none;
+padding:12px 0;
+border-bottom:1px solid rgba(255,255,255,0.06);
+cursor:pointer;
+transition:color 0.2s;
+}
+.mobile-nav-link:hover{color:var(--gold);}
+
+/* ── LIGHTBOX ── */
+.lightbox{
+position:fixed;inset:0;
+background:rgba(0,0,0,0.92);
+z-index:2000;
+display:none;
+align-items:center;justify-content:center;
+}
+.lightbox.open{display:flex;}
+.lightbox-img{
+max-width:90vw;max-height:90vh;
+object-fit:contain;
+animation:fadeIn 0.3s ease;
+}
+.lightbox-close{
+position:absolute;
+top:24px;right:30px;
+color:rgba(255,255,255,0.6);
+font-size:32px;
+cursor:pointer;
+background:none;border:none;
+transition:color 0.2s;
+}
+.lightbox-close:hover{color:var(--gold);}
+
+/* ── SCROLL REVEAL ── */
+.reveal{
+opacity:0;
+transform:translateY(30px);
+transition:opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── COUNTER ── */
+.counter-section{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+background:var(--dark);
+}
+.counter-item{
+padding:60px 40px;
+text-align:center;
+border-right:1px solid rgba(255,255,255,0.06);
+}
+.counter-item:last-child{border-right:none;}
+.counter-num{
+font-family:'Cormorant Garamond',serif;
+font-size:60px;font-weight:300;
+color:var(--gold);
+line-height:1;
+}
+.counter-label{
+font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+color:rgba(255,255,255,0.4);
+margin-top:10px;
+}
+
+/* ── CART ICON IN NAV ── */
+.nav-cart{
+position:relative;
+cursor:pointer;
+background:none;border:none;
+font-size:18px;
+display:flex;align-items:center;
+transition:color 0.2s;
+}
+.nav-cart:hover{color:var(--gold);}
+.cart-count{
+position:absolute;
+top:-6px;right:-8px;
+width:18px;height:18px;
+background:var(--gold);
+color:var(--dark);
+font-size:10px;font-weight:700;
+border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+.categories-grid{grid-template-columns:repeat(3,1fr);}
+.cat-item:first-child,.cat-item:last-child{grid-column:span 1;}
+.why-grid{grid-template-columns:repeat(2,1fr);}
+.testimonials-track{grid-template-columns:1fr 1fr;}
+.footer-top{grid-template-columns:1fr 1fr;}
+.counter-section{grid-template-columns:repeat(2,1fr);}
+}
+
+@media(max-width:768px){
+.topbar{display:none;}
+.navbar{padding:0 24px;}
+.nav-links{display:none;}
+.nav-cta{display:none;}
+.hamburger{display:flex;}
+.hero-content{padding:0 24px;}
+.section-wrap{padding:70px 24px;}
+.hero-stats{display:none;}
+.categories-grid{grid-template-columns:1fr 1fr;}
+.gallery-grid{grid-template-columns:1fr 1fr;}
+.g1,.g2,.g3,.g4,.g5,.g6,.g7{grid-column:span 1;height:200px;grid-row:span 1;}
+.testimonials-track{grid-template-columns:1fr;}
+.contact-grid{grid-template-columns:1fr;}
+.footer-top{grid-template-columns:1fr;}
+.brands-wrap{padding:36px 24px;}
+.form-row{grid-template-columns:1fr;}
+.topbar-left{display:none;}
+.counter-section{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+<div class="loader-logo">ABREEF <span>TILES</span></div>
+<div class="loader-line"></div>
+<div class="loader-text">Est. 2010 · Premium Tile Collections</div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+<div class="topbar-left">
+<a href="tel:+919876543210">📞 +91 98765 43210</a>
+<a href="mailto:info@abreeftiles.com">✉ info@abreeftiles.com</a>
+<a>📍 Showroom: 42, Tiles Avenue, Chennai – 600001</a>
+</div>
+<div class="topbar-right">
+<a class="topbar-social" title="Instagram">in</a>
+<a class="topbar-social" title="Facebook">f</a>
+<a class="topbar-social" title="YouTube">▶</a>
+<a class="topbar-social" title="WhatsApp">W</a>
+</div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+<a class="nav-logo" onclick="scrollTo(0,0)">ABREEF <span>TILES</span></a>
+
+<div class="nav-links">
+<button class="nav-link active" onclick="scrollToSection('home')">Home</button>
+<button class="nav-link" onclick="scrollToSection('products-section')">Products</button>
+<button class="nav-link" onclick="scrollToSection('gallery-section')">Gallery</button>
+<button class="nav-link" onclick="scrollToSection('about-section')">About</button>
+<button class="nav-link" onclick="scrollToSection('contact-section')">Contact</button>
+</div>
+
+<div style="display:flex;align-items:center;gap:20px;">
+<button class="nav-cart" onclick="toggleCart()" title="Cart">
+🛒<span class="cart-count" id="cartCount">0</span>
+</button>
+<button class="nav-cta" onclick="scrollToSection('contact-section')">Get a Quote</button>
+<button class="hamburger" id="hamburger" onclick="toggleMenu()">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+<button style="position:absolute;top:24px;right:24px;background:none;border:none;font-size:24px;color:rgba(255,255,255,0.5);cursor:pointer;" onclick="toggleMenu()">✕</button>
+<a class="mobile-nav-link" onclick="scrollToSection('home');toggleMenu()">Home</a>
+<a class="mobile-nav-link" onclick="scrollToSection('products-section');toggleMenu()">Products</a>
+<a class="mobile-nav-link" onclick="scrollToSection('gallery-section');toggleMenu()">Gallery</a>
+<a class="mobile-nav-link" onclick="scrollToSection('about-section');toggleMenu()">About</a>
+<a class="mobile-nav-link" onclick="scrollToSection('contact-section');toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+<div class="hero">
+<div class="hero-bg"></div>
+<div class="hero-overlay"></div>
+
+<div class="hero-content">
+<div class="hero-eyebrow">Premium Tile Collections 2025</div>
+<h1>Crafting<br><em>Spaces</em> That<br>Inspire</h1>
+<p class="hero-sub">From elegant living rooms to refined commercial spaces — ABREEF TILES brings you a curated world of ceramic, vitrified, and designer tiles that elevate every surface.</p>
+<div class="hero-btns">
+<button class="btn-primary" onclick="scrollToSection('products-section')">Explore Collection</button>
+<button class="btn-outline" onclick="scrollToSection('gallery-section')">View Gallery</button>
+</div>
+</div>
+
+<div class="hero-scroll">
+<div class="scroll-line"></div>
+Scroll to explore
+</div>
+
+<div class="hero-stats">
+<div class="hero-stat">
+<div class="hero-stat-num">500+</div>
+<div class="hero-stat-label">Tile Designs</div>
+</div>
+<div class="hero-stat">
+<div class="hero-stat-num">15+</div>
+<div class="hero-stat-label">Years Experience</div>
+</div>
+<div class="hero-stat">
+<div class="hero-stat-num">10K+</div>
+<div class="hero-stat-label">Happy Clients</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+<div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- BRANDS / CERTIFICATIONS -->
+<div class="brands-wrap reveal">
+<div class="brand-item">ISO CERTIFIED</div>
+<div class="brand-item">BIS APPROVED</div>
+<div class="brand-item">KAJARIA PARTNER</div>
+<div class="brand-item">SOMANY TILES</div>
+<div class="brand-item">JOHNSON TILES</div>
+<div class="brand-item">NITCO</div>
+<div class="brand-item">RAK CERAMICS</div>
+</div>
+
+<!-- CATEGORIES SECTION -->
+<section class="section-wrap" style="padding-bottom:0;">
+<div class="reveal">
+<div class="section-tag">Our Collections</div>
+<div class="section-title">Tiles for <em>Every</em> Space</div>
+<div class="section-sub">Explore our handpicked collections designed for homes, offices, and luxury commercial spaces.</div>
+</div>
+
+<div class="categories-grid">
+<div class="cat-item" onclick="filterProducts('floor')">
+<img class="cat-img" src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=800&q=80" alt="Floor Tiles">
+<div class="cat-overlay"></div>
+<div class="cat-info">
+<div class="cat-num">01</div>
+<div class="cat-name">Floor Tiles</div>
+<div class="cat-count">48 Products</div>
+</div>
+<div class="cat-arrow">→</div>
+</div>
+<div class="cat-item" onclick="filterProducts('wall')">
+<img class="cat-img" src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=600&q=80" alt="Wall Tiles">
+<div class="cat-overlay"></div>
+<div class="cat-info">
+<div class="cat-num">02</div>
+<div class="cat-name">Wall Tiles</div>
+<div class="cat-count">36 Products</div>
+</div>
+<div class="cat-arrow">→</div>
+</div>
+<div class="cat-item" onclick="filterProducts('bathroom')">
+<img class="cat-img" src="https://images.unsplash.com/photo-1588854337115-1c67d9247e4d?w=600&q=80" alt="Bathroom Tiles">
+<div class="cat-overlay"></div>
+<div class="cat-info">
+<div class="cat-num">03</div>
+<div class="cat-name">Bathroom Tiles</div>
+<div class="cat-count">52 Products</div>
+</div>
+<div class="cat-arrow">→</div>
+</div>
+<div class="cat-item" onclick="filterProducts('outdoor')">
+<img class="cat-img" src="https://images.unsplash.com/photo-1600607686527-6fb886090705?w=600&q=80" alt="Outdoor Tiles">
+<div class="cat-overlay"></div>
+<div class="cat-info">
+<div class="cat-num">04</div>
+<div class="cat-name">Outdoor Tiles</div>
+<div class="cat-count">29 Products</div>
+</div>
+<div class="cat-arrow">→</div>
+</div>
+<div class="cat-item" onclick="filterProducts('luxury')">
+<img class="cat-img" src="https://images.unsplash.com/photo-1615529182904-14819c35db37?w=800&q=80" alt="Luxury Tiles">
+<div class="cat-overlay"></div>
+<div class="cat-info">
+<div class="cat-num">05</div>
+<div class="cat-name">Luxury Vitrified</div>
+<div class="cat-count">24 Products</div>
+</div>
+<div class="cat-arrow">→</div>
+</div>
+</div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="section-wrap" id="products-section">
+<div class="reveal">
+<div class="section-tag">Product Catalogue</div>
+<div class="section-title">Our <em>Featured</em> Tiles</div>
+<div class="section-sub">Premium quality tiles with durable finishes — available in a wide range of sizes, textures and patterns.</div>
+</div>
+
+<div class="filter-bar" style="margin-top:40px;">
+<button class="filter-btn active" onclick="filterProducts('all',this)">All Products</button>
+<button class="filter-btn" onclick="filterProducts('floor',this)">Floor Tiles</button>
+<button class="filter-btn" onclick="filterProducts('wall',this)">Wall Tiles</button>
+<button class="filter-btn" onclick="filterProducts('bathroom',this)">Bathroom</button>
+<button class="filter-btn" onclick="filterProducts('outdoor',this)">Outdoor</button>
+<button class="filter-btn" onclick="filterProducts('luxury',this)">Luxury</button>
+</div>
+
+<div class="products-grid" id="productsGrid"></div>
+
+<div style="text-align:center;margin-top:50px;">
+<button class="btn-primary" onclick="showToast('Full catalogue loading… 📋')">Load More Products</button>
+</div>
+</section>
+
+<!-- COUNTERS -->
+<div class="counter-section">
+<div class="counter-item reveal">
+<div class="counter-num" data-target="500">0</div>
+<div class="counter-label">Tile Designs</div>
+</div>
+<div class="counter-item reveal">
+<div class="counter-num" data-target="10000">0</div>
+<div class="counter-label">Happy Customers</div>
+</div>
+<div class="counter-item reveal">
+<div class="counter-num" data-target="15">0</div>
+<div class="counter-label">Years in Business</div>
+</div>
+<div class="counter-item reveal">
+<div class="counter-num" data-target="28">0</div>
+<div class="counter-label">Cities Delivered</div>
+</div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<section class="section-wrap dark" id="about-section">
+<div class="reveal">
+<div class="section-tag" style="color:var(--gold);">Why ABREEF TILES</div>
+<div class="section-title" style="color:var(--white);">Built on <em>Trust</em><br>Delivered with Quality</div>
+</div>
+
+<div class="why-grid">
+<div class="why-item reveal">
+<div class="why-num">01</div>
+<div class="why-icon">🏆</div>
+<div class="why-title">ISO Certified Quality</div>
+<div class="why-text">Every tile is tested for slip resistance, water absorption, and breaking strength — meeting international standards.</div>
+</div>
+<div class="why-item reveal">
+<div class="why-num">02</div>
+<div class="why-icon">🚚</div>
+<div class="why-title">Pan-India Delivery</div>
+<div class="why-text">We deliver safely across 28+ cities with damage-free packaging and on-time logistics partners.</div>
+</div>
+<div class="why-item reveal">
+<div class="why-num">03</div>
+<div class="why-icon">🎨</div>
+<div class="why-title">500+ Unique Designs</div>
+<div class="why-text">From minimalist marble to bold geometric patterns — we have tiles for every interior vision and budget.</div>
+</div>
+<div class="why-item reveal">
+<div class="why-num">04</div>
+<div class="why-icon">🛠️</div>
+<div class="why-title">Expert Consultation</div>
+<div class="why-text">Our trained design consultants help you choose the right tile, size, and finish for your project at no extra cost.</div>
+</div>
+</div>
+
+<div style="padding:70px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;" class="reveal">
+<div>
+<div class="section-tag" style="color:var(--gold);">About Us</div>
+<div class="section-title" style="color:var(--white);font-size:clamp(28px,3vw,44px);">15 Years of <em>Crafting</em><br>Beautiful Spaces</div>
+<p style="font-size:14px;font-weight:300;color:rgba(255,255,255,0.5);line-height:1.9;margin:20px 0 28px;">ABREEF TILES was founded in 2010 with a simple vision — to make premium quality tiles accessible to every homeowner and builder across India. Today, we are trusted by over 10,000 happy customers, architects, and interior designers.</p>
+<p style="font-size:14px;font-weight:300;color:rgba(255,255,255,0.5);line-height:1.9;margin-bottom:32px;">Our showroom in Chennai spans 8,000 sq.ft and displays over 500 tile designs — so you can see, touch, and feel every product before you buy.</p>
+<button class="btn-primary" onclick="scrollToSection('contact-section')">Visit Our Showroom →</button>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;">
+<img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=400&q=80" style="width:100%;height:220px;object-fit:cover;" alt="tiles">
+<img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=400&q=80" style="width:100%;height:220px;object-fit:cover;" alt="tiles">
+<img src="https://images.unsplash.com/photo-1588854337115-1c67d9247e4d?w=400&q=80" style="width:100%;height:220px;object-fit:cover;" alt="tiles">
+<img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?w=400&q=80" style="width:100%;height:220px;object-fit:cover;" alt="tiles">
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section class="section-wrap cream" id="gallery-section">
+<div class="reveal">
+<div class="section-tag">Inspiration Gallery</div>
+<div class="section-title">Real <em>Projects,</em><br>Real Beauty</div>
+<div class="section-sub">See how our tiles transform spaces — from cozy homes to grand commercial interiors.</div>
+</div>
+
+<div class="gallery-grid">
+<div class="gallery-item g1" onclick="openLightbox('https://images.unsplash.com/photo-1600607686527-6fb886090705?w=1200&q=90')">
+<img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?w=800&q=80" alt="Gallery 1">
+</div>
+<div class="gallery-item g2" onclick="openLightbox('https://images.unsplash.com/photo-1618220179428-22790b461013?w=1200&q=90')">
+<img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=800&q=80" alt="Gallery 2">
+</div>
+<div class="gallery-item g3" onclick="openLightbox('https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=1200&q=90')">
+<img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=600&q=80" alt="Gallery 3">
+</div>
+<div class="gallery-item g4" onclick="openLightbox('https://images.unsplash.com/photo-1588854337115-1c67d9247e4d?w=1200&q=90')">
+<img src="https://images.unsplash.com/photo-1588854337115-1c67d9247e4d?w=600&q=80" alt="Gallery 4">
+</div>
+<div class="gallery-item g5" onclick="openLightbox('https://images.unsplash.com/photo-1615529182904-14819c35db37?w=1200&q=90')">
+<img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?w=600&q=80" alt="Gallery 5">
+</div>
+<div class="gallery-item g6" onclick="openLightbox('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200&q=90')">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=80" alt="Gallery 6">
+</div>
+<div class="gallery-item g7" onclick="openLightbox('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=90')">
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=80" alt="Gallery 7">
+</div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section-wrap">
+<div class="reveal">
+<div class="section-tag">Client Reviews</div>
+<div class="section-title">What Our <em>Clients</em> Say</div>
+</div>
+
+<div class="testimonials-track">
+<div class="testimonial reveal">
+<div class="t-quote">"</div>
+<div class="t-stars">★ ★ ★ ★ ★</div>
+<div class="t-text">The marble-finish vitrified tiles we chose from ABREEF completely transformed our living room. The quality is impeccable and the team's guidance in selecting the right design was invaluable.</div>
+<div class="t-author">
+<div class="t-avatar">👩</div>
+<div>
+<div class="t-name">Priya Ramesh</div>
+<div class="t-role">Homeowner, Chennai</div>
+</div>
+</div>
+</div>
+<div class="testimonial reveal">
+<div class="t-quote">"</div>
+<div class="t-stars">★ ★ ★ ★ ★</div>
+<div class="t-text">We used ABREEF TILES for our 5-star hotel lobby flooring project. The large format tiles arrived on time, perfectly packed. Absolutely professional service from start to finish.</div>
+<div class="t-author">
+<div class="t-avatar">👨</div>
+<div>
+<div class="t-name">Arjun Mehta</div>
+<div class="t-role">Interior Architect, Mumbai</div>
+</div>
+</div>
+</div>
+<div class="testimonial reveal">
+<div class="t-quote">"</div>
+<div class="t-stars">★ ★ ★ ★ ★</div>
+<div class="t-text">I've sourced tiles from many vendors, but ABREEF stands out for both their product range and after-sales support. The anti-skid outdoor tiles are holding up beautifully after 2 years.</div>
+<div class="t-author">
+<div class="t-avatar">🧑</div>
+<div>
+<div class="t-name">Sameer Nair</div>
+<div class="t-role">Builder & Developer, Bengaluru</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact-section">
+<div class="contact-grid">
+<div class="contact-left">
+<div class="section-tag" style="color:var(--gold);">Get In Touch</div>
+<div class="section-title" style="color:var(--white);font-size:clamp(28px,3vw,42px);">Visit Our<br><em>Showroom</em></div>
+<p style="color:rgba(255,255,255,0.45);font-size:14px;line-height:1.8;margin:20px 0 48px;">Our team is ready to help you find the perfect tile. Visit our showroom or reach us online.</p>
+
+<div class="contact-info-item">
+<div class="ci-icon">📍</div>
+<div>
+<div class="ci-label">Showroom Address</div>
+<div class="ci-value">42, Tiles Avenue, Anna Nagar,<br>Chennai – 600 040, Tamil Nadu</div>
+</div>
+</div>
+<div class="contact-info-item">
+<div class="ci-icon">📞</div>
+<div>
+<div class="ci-label">Phone / WhatsApp</div>
+<div class="ci-value">+91 98765 43210<br>+91 44 2634 5678</div>
+</div>
+</div>
+<div class="contact-info-item">
+<div class="ci-icon">✉</div>
+<div>
+<div class="ci-label">Email</div>
+<div class="ci-value">info@abreeftiles.com<br>sales@abreeftiles.com</div>
+</div>
+</div>
+<div class="contact-info-item">
+<div class="ci-icon">🕐</div>
+<div>
+<div class="ci-label">Showroom Hours</div>
+<div class="ci-value">Mon – Sat: 9:00 AM – 7:00 PM<br>Sunday: 10:00 AM – 5:00 PM</div>
+</div>
+</div>
+</div>
+
+<div class="contact-right">
+<div class="section-tag">Enquiry Form</div>
+<div class="section-title" style="font-size:32px;margin-bottom:8px;">Request a <em>Quote</em></div>
+<p style="color:var(--muted);font-size:14px;margin-bottom:36px;">Fill in your details and we'll get back to you within 24 hours.</p>
+
+<form onsubmit="submitForm(event)">
+<div class="form-row">
+<div class="form-group">
+<label>First Name *</label>
+<input type="text" id="fname" placeholder="Your first name" required>
+</div>
+<div class="form-group">
+<label>Last Name</label>
+<input type="text" placeholder="Your last name">
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Phone *</label>
+<input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX" required>
+</div>
+<div class="form-group">
+<label>Email</label>
+<input type="email" placeholder="your@email.com">
+</div>
+</div>
+<div class="form-group">
+<label>Tile Category</label>
+<select>
+<option value="">Select category</option>
+<option>Floor Tiles</option>
+<option>Wall Tiles</option>
+<option>Bathroom Tiles</option>
+<option>Outdoor / Anti-Skid</option>
+<option>Luxury Vitrified</option>
+<option>Kitchen Tiles</option>
+<option>Designer / Decorative</option>
+</select>
+</div>
+<div class="form-group">
+<label>Project Type</label>
+<select>
+<option value="">Select project type</option>
+<option>Residential – New Home</option>
+<option>Residential – Renovation</option>
+<option>Commercial – Office</option>
+<option>Commercial – Hospitality</option>
+<option>Builder / Contractor</option>
+</select>
+</div>
+<div class="form-group">
+<label>Area (sq.ft) & Message</label>
+<textarea rows="4" placeholder="Approximate area and any specific requirements…"></textarea>
+</div>
+<button type="submit" class="form-submit">Send Enquiry →</button>
+</form>
+</div>
+</div>
+</section>
+
+<!-- MAP -->
+<div class="map-wrap">
+<div class="map-placeholder">
+<span class="map-pin">📍</span>
+<div style="font-size:18px;font-weight:300;letter-spacing:0.1em;margin-bottom:6px;color:rgba(255,255,255,0.5);">ABREEF TILES</div>
+<div class="map-info">42, Tiles Avenue, Anna Nagar, Chennai – 600 040</div>
+<button class="btn-primary" style="margin-top:24px;" onclick="showToast('Opening Google Maps…')">Get Directions →</button>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-top">
+<div class="footer-brand">
+<span class="logo">ABREEF <span>TILES</span></span>
+<p>Premium floor and wall tiles for modern homes and commercial spaces. Quality you can trust, designs you'll love.</p>
+<div style="margin-top:24px;display:flex;gap:12px;">
+<a class="topbar-social" style="color:rgba(255,255,255,0.4);">in</a>
+<a class="topbar-social" style="color:rgba(255,255,255,0.4);">f</a>
+<a class="topbar-social" style="color:rgba(255,255,255,0.4);">▶</a>
+<a class="topbar-social" style="color:rgba(255,255,255,0.4);">W</a>
+</div>
+</div>
+<div class="footer-col">
+<h5>Collections</h5>
+<a onclick="filterProducts('floor')">Floor Tiles</a>
+<a onclick="filterProducts('wall')">Wall Tiles</a>
+<a onclick="filterProducts('bathroom')">Bathroom Tiles</a>
+<a onclick="filterProducts('outdoor')">Outdoor Tiles</a>
+<a onclick="filterProducts('luxury')">Luxury Vitrified</a>
+<a>Kitchen Tiles</a>
+<a>Designer Tiles</a>
+</div>
+<div class="footer-col">
+<h5>Company</h5>
+<a onclick="scrollToSection('about-section')">About Us</a>
+<a onclick="scrollToSection('gallery-section')">Gallery</a>
+<a>Careers</a>
+<a>Blog & News</a>
+<a>Certifications</a>
+<a>Dealer Program</a>
+</div>
+<div class="footer-col">
+<h5>Support</h5>
+<a onclick="scrollToSection('contact-section')">Contact Us</a>
+<a>Track Order</a>
+<a>Installation Guide</a>
+<a>Tile Calculator</a>
+<a>Care & Maintenance</a>
+<a>Returns Policy</a>
+</div>
+</div>
+<div class="footer-bottom">
+<div class="footer-copy">© 2025 ABREEF TILES. All Rights Reserved. · Made in India 🇮🇳</div>
+<div class="footer-bottom-links">
+<a>Privacy Policy</a>
+<a>Terms of Use</a>
+<a>Sitemap</a>
+</div>
+</div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+<div class="cart-header">
+<div class="cart-title">Your Cart</div>
+<button class="cart-close" onclick="toggleCart()">✕</button>
+</div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-footer" id="cartFooter" style="display:none;">
+<div class="cart-total-row">
+<span class="cart-total-label">Total</span>
+<span class="cart-total-price" id="cartTotal">₹0</span>
+</div>
+<button class="cart-checkout" onclick="showToast('Redirecting to checkout… 🛒')">Proceed to Checkout →</button>
+</div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+<button class="lightbox-close" onclick="closeLightbox()">✕</button>
+<img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── PRODUCT DATA ──
+var products = [
+{id:1,name:'Calacatta Marble',cat:'luxury',tag:'Best Seller',size:'800×800 mm',price:285,img:'https://images.unsplash.com/photo-1618220179428-22790b461013?w=600&q=80',emoji:'🏛️'},
+{id:2,name:'Ocean Wave',cat:'bathroom',tag:'New',size:'300×600 mm',price:148,img:'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=600&q=80',emoji:'🌊'},
+{id:3,name:'Terrazzo Modern',cat:'floor',tag:'',size:'600×600 mm',price:198,img:'https://images.unsplash.com/photo-1588854337115-1c67d9247e4d?w=600&q=80',emoji:'🔲'},
+{id:4,name:'Slate Grey Outdoor',cat:'outdoor',tag:'Anti-Skid',size:'400×400 mm',price:120,img:'https://images.unsplash.com/photo-1600607686527-6fb886090705?w=600&q=80',emoji:'🏗️'},
+{id:5,name:'Bianco Carrara',cat:'luxury',tag:'Premium',size:'1200×600 mm',price:420,img:'https://images.unsplash.com/photo-1615529182904-14819c35db37?w=600&q=80',emoji:'✨'},
+{id:6,name:'Brick Pattern Wall',cat:'wall',tag:'Trending',size:'200×100 mm',price:88,img:'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=80',emoji:'🧱'},
+{id:7,name:'Nordic White',cat:'bathroom',tag:'',size:'300×300 mm',price:95,img:'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=80',emoji:'🤍'},
+{id:8,name:'Rustic Wood Look',cat:'floor',tag:'Popular',size:'200×1200 mm',price:175,img:'https://images.unsplash.com/photo-1618220179428-22790b461013?w=600&q=80',emoji:'🪵'},
+];
+
+var cart = [];
+var wishlist = [];
+
+function renderProducts(filter) {
+var grid = document.getElementById('productsGrid');
+var filtered = filter === 'all' ? products : products.filter(function(p){return p.cat === filter;});
+grid.innerHTML = filtered.map(function(p) {
+return '<div class="product-card" id="pc'+p.id+'">'
++'<div class="product-img-wrap">'
++(p.tag ? '<div class="product-badge">'+p.tag+'</div>' : '')
++'<button class="product-wishlist" id="wl'+p.id+'" onclick="toggleWishlist(event,'+p.id+')">♡</button>'
++'<img src="'+p.img+'" alt="'+p.name+'" loading="lazy">'
++'</div>'
++'<div class="product-info">'
++'<div class="product-cat">'+p.cat.charAt(0).toUpperCase()+p.cat.slice(1)+' Tiles</div>'
++'<div class="product-name">'+p.name+'</div>'
++'<div class="product-size">'+p.size+'</div>'
++'<div class="product-bottom">'
++'<div class="product-price">₹'+p.price+'<small>per sq.ft · incl. GST</small></div>'
++'<button class="product-add" onclick="addToCart('+p.id+')">Add to Cart</button>'
++'</div>'
++'</div>'
++'</div>';
+}).join('');
+}
+
+function filterProducts(cat, btn) {
+if(btn) {
+document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+btn.classList.add('active');
+}
+renderProducts(cat);
+if(btn) scrollToSection('products-section');
+}
+
+function addToCart(id) {
+var p = products.find(function(x){return x.id===id;});
+var existing = cart.find(function(x){return x.id===id;});
+if(existing) {
+existing.qty++;
+} else {
+cart.push({id:p.id,name:p.name,price:p.price,size:p.size,emoji:p.emoji,qty:1});
+}
+updateCart();
+showToast('✓ '+p.name+' added to cart');
+}
+
+function toggleWishlist(e, id) {
+e.stopPropagation();
+var btn = document.getElementById('wl'+id);
+if(wishlist.includes(id)) {
+wishlist = wishlist.filter(function(x){return x!==id;});
+btn.classList.remove('liked');
+btn.textContent = '♡';
+} else {
+wishlist.push(id);
+btn.classList.add('liked');
+btn.textContent = '♥';
+showToast('♥ Added to wishlist');
+}
+}
+
+function updateCart() {
+var count = cart.reduce(function(s,i){return s+i.qty;},0);
+var total = cart.reduce(function(s,i){return s+i.price*i.qty;},0);
+document.getElementById('cartCount').textContent = count;
+var itemsEl = document.getElementById('cartItems');
+var footerEl = document.getElementById('cartFooter');
+if(cart.length === 0) {
+itemsEl.innerHTML = '<div class="cart-empty"><span class="cart-empty-icon">🛒</span><p>Your cart is empty</p></div>';
+footerEl.style.display = 'none';
+} else {
+footerEl.style.display = 'block';
+itemsEl.innerHTML = cart.map(function(item) {
+return '<div class="cart-item">'
++'<div class="cart-item-img">'+item.emoji+'</div>'
++'<div class="cart-item-info">'
++'<div class="cart-item-name">'+item.name+'</div>'
++'<div class="cart-item-size">'+item.size+'</div>'
++'<div class="cart-item-qty">'
++'<button class="qty-btn" onclick="changeQty('+item.id+',-1)">−</button>'
++'<span>'+item.qty+'</span>'
++'<button class="qty-btn" onclick="changeQty('+item.id+',1)">+</button>'
++'<button class="cart-remove" onclick="removeFromCart('+item.id+')">×</button>'
++'</div>'
++'</div>'
++'<div class="cart-item-price">₹'+item.price*item.qty+'</div>'
++'</div>';
+}).join('');
+document.getElementById('cartTotal').textContent = '₹'+total;
+}
+}
+
+function changeQty(id, delta) {
+var item = cart.find(function(x){return x.id===id;});
+if(!item) return;
+item.qty += delta;
+if(item.qty <= 0) removeFromCart(id);
+else updateCart();
+}
+
+function removeFromCart(id) {
+cart = cart.filter(function(x){return x.id!==id;});
+updateCart();
+}
+
+function toggleCart() {
+var panel = document.getElementById('cartPanel');
+var overlay = document.getElementById('cartOverlay');
+var isOpen = panel.classList.contains('open');
+panel.classList.toggle('open');
+overlay.classList.toggle('open');
+document.body.style.overflow = isOpen ? '' : 'hidden';
+if(!isOpen) updateCart();
+}
+
+// ── LIGHTBOX ──
+function openLightbox(src) {
+document.getElementById('lightboxImg').src = src;
+document.getElementById('lightbox').classList.add('open');
+document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+document.getElementById('lightbox').classList.remove('open');
+document.body.style.overflow = '';
+}
+document.getElementById('lightbox').addEventListener('click', function(e){
+if(e.target === this) closeLightbox();
+});
+
+// ── SCROLL ──
+function scrollToSection(id) {
+var el = document.getElementById(id);
+if(el) el.scrollIntoView({behavior:'smooth'});
+}
+
+// ── NAVBAR SCROLL ──
+window.addEventListener('scroll', function() {
+var nav = document.getElementById('navbar');
+var st = document.getElementById('scrollTop');
+if(window.scrollY > 80) {
+nav.classList.add('scrolled');
+st.classList.add('show');
+} else {
+nav.classList.remove('scrolled');
+st.classList.remove('show');
+}
+observeElements();
+observeCounters();
+});
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ── TOAST ──
+function showToast(msg) {
+var t = document.getElementById('toast');
+t.textContent = msg;
+t.classList.add('show');
+clearTimeout(t._timer);
+t._timer = setTimeout(function(){t.classList.remove('show');},3000);
+}
+
+// ── FORM SUBMIT ──
+function submitForm(e) {
+e.preventDefault();
+var name = document.getElementById('fname').value.trim();
+var phone = document.getElementById('fphone').value.trim();
+if(!name||!phone){showToast('Please fill required fields');return;}
+showToast('✓ Thank you '+name+'! We will contact you shortly.');
+e.target.reset();
+}
+
+// ── SCROLL REVEAL ──
+function observeElements() {
+document.querySelectorAll('.reveal').forEach(function(el) {
+var rect = el.getBoundingClientRect();
+if(rect.top < window.innerHeight - 80) {
+el.classList.add('visible');
+}
+});
+}
+
+// ── COUNTERS ──
+var countersStarted = false;
+function observeCounters() {
+if(countersStarted) return;
+var section = document.querySelector('.counter-section');
+if(!section) return;
+var rect = section.getBoundingClientRect();
+if(rect.top < window.innerHeight) {
+countersStarted = true;
+document.querySelectorAll('.counter-num').forEach(function(el) {
+var target = parseInt(el.dataset.target);
+var duration = 1800;
+var step = target / (duration / 16);
+var current = 0;
+var timer = setInterval(function() {
+current += step;
+if(current >= target) {current=target;clearInterval(timer);}
+el.textContent = Math.floor(current).toLocaleString('en-IN')+(target>=1000?'+':'+');
+},16);
+});
+}
+}
+
+// ── MARQUEE ──
+var items = ['Premium Ceramic Tiles','Vitrified Floor Tiles','Digital Wall Tiles','Anti-Skid Outdoor Tiles','Luxury Italian Marble','Polished Porcelain','Rustic Wood-Look Tiles','Designer Collections'];
+var doubled = items.concat(items).map(function(t){
+return '<div class="marquee-item"><span class="marquee-dot"></span>'+t+'</div>';
+}).join('');
+document.getElementById('marqueeTrack').innerHTML = doubled;
+
+// ── CURSOR ──
+var cursor = document.getElementById('cursor');
+var follower = document.getElementById('cursorFollower');
+var mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove',function(e){
+mx=e.clientX; my=e.clientY;
+cursor.style.left=mx+'px';
+cursor.style.top=my+'px';
+});
+(function animateCursor(){
+fx+=(mx-fx)*0.12;
+fy+=(my-fy)*0.12;
+follower.style.left=(fx-18)+'px';
+follower.style.top=(fy-18)+'px';
+requestAnimationFrame(animateCursor);
+})();
+document.querySelectorAll('a,button,.cat-item,.product-card,.gallery-item').forEach(function(el){
+el.addEventListener('mouseenter',function(){cursor.style.transform='scale(2.5)';follower.style.transform='scale(0.5)';});
+el.addEventListener('mouseleave',function(){cursor.style.transform='scale(1)';follower.style.transform='scale(1)';});
+});
+
+// ── LOADER ──
+window.addEventListener('load', function() {
+setTimeout(function() {
+var loader = document.getElementById('loader');
+loader.style.transition='opacity 0.6s ease';
+loader.style.opacity='0';
+setTimeout(function(){loader.style.display='none';},600);
+observeElements();
+},2000);
+});
+
+// ── INIT ──
+renderProducts('all');
+updateCart();
+observeElements();
+</script>
+</body>
+</html>
